@@ -27,13 +27,12 @@ All builds and integration tests must succeed before opening a pull request.
 
 | Step   | How to Run | Typical Duration | Notes |
 |--------|-----------|------------------|-------|
-| Build  | `dotnet build` | Seconds | Compiles all example projects |
-| Integration Tests | `dotnet ghul-test integration-tests` | ~3 minutes | Snapshot-based tests in `integration-tests/` |
+| Integration Tests | `dotnet ghul-test integration-tests` | ~3 minutes | Snapshot-based tests in `integration-tests/`; each test builds its example |
 
 ### Integration Test Notes
 
 - There is normally **one** test folder per example project. An example split into pieces has one project and one test folder per piece: `examples/<example>/<NN-name>/` and `integration-tests/<example>/<NN-name>/`.
-- Each piece is a file of top-level statements with no namespace, so it is its own program. The umbrella `examples.ghulproj` compiles every piece with `root_entry` as the entry point, which is why it suppresses `top-level-statements-not-run`.
+- Each piece is a file of top-level statements with no namespace, so it is its own program.
 - Tests typically assert that the program's text output exactly matches the expected output file.
 - Source files under `examples/` are symlinked into their corresponding test folder. Preserve these symlinks when modifying or adding tests.
 - When you create a new example you must also create a matching test folder that symlinks to the example sources.

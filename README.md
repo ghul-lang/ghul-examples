@@ -56,7 +56,6 @@ The project consists of:
 - this document
 - the examples folder, which contains a subfolder for each example project
 - the MIT license
-- the root MSBuild project file `examples.ghulproj`
 - `Directory.Build.props`, which contains package references for some standard ghūl libraries
 - config folders for VSCode and the development container
 - integration tests folder

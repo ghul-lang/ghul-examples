@@ -10,5 +10,10 @@
     <PackageReference Include="ghul.runtime" />
 
     <GhulOptions Include="--warn-as-error null-deref" />
+
+    <!-- Terminator-free sources: an error on CI, so a stray `;` can't
+         creep back in, and a warning locally. -->
+    <GhulOptions Include="--warn redundant-semicolon" />
+    <GhulOptions Include="--warn-as-error redundant-semicolon" Condition="'$(CI)' != ''" />
   </ItemGroup>
 </Project>
