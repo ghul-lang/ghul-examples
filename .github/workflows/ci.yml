@@ -21,9 +21,6 @@ jobs:
     - name: Restore .NET tools
       run: dotnet tool restore
 
-    - name: Build
-      run: dotnet build
-
     - name: Check the examples index
       run: dotnet run --project tools/examples-index
 

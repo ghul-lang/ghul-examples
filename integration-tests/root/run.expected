@@ -1,4 +1,0 @@
-This root project is a dummy to allow all the examples to be loaded in the same VSCode workspace.
-You need to build and run each example subproject individually. For example: 
-
-    dotnet run --project examples/hello-world
