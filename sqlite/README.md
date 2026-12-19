@@ -6,7 +6,8 @@ whose [README](https://github.com/ghul-lang/ghul-sqlite#readme) describes
 everything you can do with it.
 
 `main.ghul` is the program, and `run.expected` is what it prints.
-`ghul-project.json` names the library, and the `ghul` command fetches it.
+The library is a dependency in `ghul-project.json`, so the `ghul` command
+fetches it when you build.
 
 ## running it
 
@@ -20,9 +21,10 @@ ghul run --target wasm    # WebAssembly, under Node.js
 ./run-all.sh              # both, compared with run.expected
 ```
 
-`"link-mode": "dynamic"` in `ghul-project.json` links the native program against
-the system's SQLite. You need SQLite's runtime package to build it, but you
-don't need its development package or a C compiler.
+To link a native program against the system's SQLite, set
+`"link-mode": "dynamic"` in its `ghul-project.json`, as in this one. You need
+SQLite's runtime package to build the program, but you don't need its
+development package or a C compiler.
 
 ## continuous integration
 
