@@ -1,9 +1,9 @@
 # SQLite from ghūl
 
-A program that stores each kind of value in an SQLite database and reads it
-back, with [ghul-sqlite](https://github.com/ghul-lang/ghul-sqlite). Its
-[README](https://github.com/ghul-lang/ghul-sqlite#readme) describes the whole
-library.
+This program stores each kind of value in an SQLite database and reads it back.
+It uses the [ghul-sqlite](https://github.com/ghul-lang/ghul-sqlite) library,
+whose [README](https://github.com/ghul-lang/ghul-sqlite#readme) describes
+everything you can do with it.
 
 `main.ghul` is the program, and `run.expected` is what it prints.
 `ghul-project.json` names the library, and the `ghul` command fetches it.
