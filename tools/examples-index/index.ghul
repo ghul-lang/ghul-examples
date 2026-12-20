@@ -1,5 +1,6 @@
-// writes index.json: every example in reading order, with each piece's source
-// and expected output; the optional argument names the branch, main by default
+// writes index.json: every example in reading order, with each piece's source,
+// its expected output and which of the playground's optional files it has; the
+// optional argument names the branch, main by default
 
 use IO.Std.write_line
 use Collections.LIST
@@ -46,6 +47,9 @@ piece_names(slug: string) -> LIST[string] is
     return names
 si
 
+// The files the playground reads beside a program, which most programs don't have.
+let playground_files = ["playground-unsupported", "playground-files", "run.args"]
+
 write_optional(writer: Utf8JsonWriter, name: string, value: string?) is
     if let text = value then
         writer.write_string(name, text)
@@ -65,6 +69,15 @@ write_piece(writer: Utf8JsonWriter, id: string, title: string, path: string, tes
     writer.write_string("path", path)
     writer.write_string("source", source)
     write_optional(writer, "output", read_or_null("{test}/run.expected"))
+    writer.write_start_array("optional_files")
+
+    for name in playground_files do
+        if IO.File.exists("{IO.Path.get_directory_name(path)}/{name}") then
+            writer.write_string_value(name)
+        fi
+    od
+
+    writer.write_end_array()
     writer.write_end_object()
 si
 
