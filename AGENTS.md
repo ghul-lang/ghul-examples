@@ -8,18 +8,7 @@ This guide is for AI agents and other automated contributors working on the ghū
 
 - The examples demonstrate the [ghūl programming language](https://ghul.dev/).
 - The ghūl compiler and test tool are provided as .NET local tools. Run `dotnet tool restore` if needed.
-- See [GHUL.md](./GHUL.md) for a quick language tutorial and reference. This file is a synced copy - see "Keeping GHUL.md in sync" below.
-
-## Keeping GHUL.md in sync
-
-`GHUL.md` is **not authored here.** The master copy lives in the [`ghul`](https://github.com/ghul-lang/ghul) compiler repo (`ghul/GHUL.md`), with its topic files in `ghul/docs/`; the copy here links to them on GitHub. Refresh it with the script, which a CI check also runs weekly and on any change to the file:
-
-```sh
-scripts/sync-ghul-md.sh          # refresh GHUL.md
-scripts/sync-ghul-md.sh --check  # exit 1 if it is out of step
-```
-
-Never hand-edit `GHUL.md` here to fix a language-reference error; fix it in the `ghul` repo's master copy and let the sync carry it over.
+- See [GHUL.md](https://github.com/ghul-lang/ghul/blob/main/GHUL.md) in the compiler's repository for a quick language tutorial and reference.
 
 ## Test Requirements
 
@@ -48,5 +37,5 @@ All builds and integration tests must succeed before opening a pull request.
 - See [README.md](./README.md) for environment setup and usage tips.
 
 ## See Also
-- [GHUL.md](./GHUL.md) – Language reference
+- [GHUL.md](https://github.com/ghul-lang/ghul/blob/main/GHUL.md) – Language reference
 - [README.md](./README.md) – Project overview
