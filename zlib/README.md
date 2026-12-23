@@ -1,8 +1,8 @@
 # zlib from ghūl
 
-Compression and decompression through zlib, called directly on the llvm target.
-The binding is a library, `ghul-zlib`, that any llvm program can depend on, and
-`main.ghul` is a program that uses it. The program is linked dynamically
+Compression and decompression through zlib, called directly on the native target.
+The calls to zlib are in a library, `ghul-zlib`, that any native program can
+depend on, and `main.ghul` is a program that uses it. The program is linked dynamically
 against the system's zlib, so nothing has to be built first.
 zlib keeps the address of its `z_stream` from one call to the next, so the
 stream has to stay at one address for as long as zlib uses it. The stream and
@@ -42,7 +42,9 @@ been released.
 ## the library
 
 `ghul-zlib/` is a library project. Its manifest declares the C library it binds
-under `llvm.native`:
+under `llvm.native`. `llvm` is the older name for the `native` section, and the
+library keeps it so that programs built with a `ghul` older than 13 can still
+use it:
 
 ```json
 "llvm": {
@@ -71,7 +73,7 @@ A program in another repository depends on the library straight from this one:
     "ghul-runtime": { "version": ">=42.7.0" },
     "ghul-zlib": { "git": "https://github.com/ghul-lang/ghul-examples", "branch": "main", "directory": "zlib/ghul-zlib" }
 },
-"llvm": { "link-mode": "dynamic" }
+"native": { "link-mode": "dynamic" }
 ```
 
 The program here depends on it by path, as `"ghul-zlib": { "path": "ghul-zlib" }`.
@@ -89,13 +91,13 @@ The program here depends on it by path, as `"ghul-zlib": { "path": "ghul-zlib" }
 ## running it
 
 ```sh
-ghul run --target llvm
+ghul run --target native
 ./run.sh
 ```
 
 ### linking
 
-The program sets `"llvm": { "link-mode": "dynamic" }`, so it is linked against
+The program sets `"native": { "link-mode": "dynamic" }`, so it is linked against
 the system's glibc and zlib rather than statically against musl. Only zlib's
 runtime package is needed, which nearly every Linux has installed already
 (`zlib1g` on Debian and Ubuntu): not its development package, and no C
@@ -103,7 +105,7 @@ compiler. The program then needs zlib wherever it runs.
 
 To link statically instead, so the program runs on any Linux, set `link-mode`
 to `static` and give the build a zlib archive compiled for musl, in a directory
-named in `llvm.library-paths`. `ghul` refuses the distribution's own `libz.a`,
+named in `native.library-paths`. `ghul` refuses the distribution's own `libz.a`,
 which is built for glibc. To build one from zlib's sources with a musl
 toolchain (`musl-gcc`, `zig cc -target x86_64-linux-musl`, or gcc in an
 Alpine container):
@@ -118,5 +120,5 @@ ar rcs build/libz.a build/*.o
 
 ## continuous integration
 
-CI builds and runs the example on llvm, linked against the runner's
+CI builds and runs the example natively, linked against the runner's
 `libz.so.1`, and compares what it prints with `run.expected`.

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Runs the example on llvm and wasm and checks each prints run.expected.
+# Runs the example for native and wasm and checks each prints run.expected.
 # Needs ghul, libsqlite3.so.0 and Node.js 24 or later.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 status=0
 
-for target in llvm wasm; do
+for target in native wasm; do
     if ghul run --target "$target" | diff -u run.expected -; then
         echo "$target: same"
     else
