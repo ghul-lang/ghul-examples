@@ -54,8 +54,8 @@ jobs:
       run: |
         status=0
         for example in zlib sqlite; do
-          if (cd "$example" && dotnet ghul build --target llvm && "./out/llvm/$example" > out/llvm.out) &&
-             diff -u "$example/run.expected" "$example/out/llvm.out"; then
+          if (cd "$example" && dotnet ghul build --target native && "./out/native/$example" > out/native.out) &&
+             diff -u "$example/run.expected" "$example/out/native.out"; then
             echo "$example: same"
           else
             echo "$example: differs" >&2

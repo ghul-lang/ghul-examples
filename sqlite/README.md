@@ -16,7 +16,7 @@ program (`libsqlite3-0` on Debian and Ubuntu), and Node.js 24 or later to run
 the WebAssembly one:
 
 ```sh
-ghul run --target llvm    # native
+ghul run --target native  # a native executable
 ghul run --target wasm    # WebAssembly, under Node.js
 ./run-all.sh              # both, compared with run.expected
 ```

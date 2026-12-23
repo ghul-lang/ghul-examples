@@ -2,9 +2,9 @@
     "name": "zlib",
     "kind": "program",
     "version": "0.1.0",
-    "targets": ["llvm"],
+    "targets": ["native"],
     "sources": ["main.ghul"],
     "requires": { "compiler": ">=73.1.0" },
     "dependencies": { "ghul-runtime": { "version": ">=42.7.0" }, "ghul-zlib": { "path": "ghul-zlib" } },
-    "llvm": { "link-mode": "dynamic", "requires": { "ghul-llvm": ">=1.11.0" } }
+    "native": { "link-mode": "dynamic", "requires": { "ghul-llvm": ">=1.11.0" } }
 }
