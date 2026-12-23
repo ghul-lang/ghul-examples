@@ -1,8 +1,8 @@
 # zlib from ghūl
 
 Compression and decompression through zlib, called directly on the native target.
-The binding is a library, `ghul-zlib`, that any native program can depend on, and
-`main.ghul` is a program that uses it. The program is linked dynamically
+The calls to zlib are in a library, `ghul-zlib`, that any native program can
+depend on, and `main.ghul` is a program that uses it. The program is linked dynamically
 against the system's zlib, so nothing has to be built first.
 zlib keeps the address of its `z_stream` from one call to the next, so the
 stream has to stay at one address for as long as zlib uses it. The stream and
