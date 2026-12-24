@@ -1,5 +1,5 @@
 we're pretty sure a wombat is the same as an elephant, right?
-err, maybe not: caught AssertFailedException
+err, maybe not: 07-try.ghul 9,5..9,29: wombat =~ elephant (left: "wombat", right: "elephant")
 resource acquired
 caught: oops: exception with resource held
 resource released
